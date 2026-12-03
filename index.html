@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Personajes D&D - TypeScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>⚔️ Gremio de Aventureros D&D</h1>
+    <p>Panel de Gestión Dinámica, Validación Segura y Analítica</p>
+  </header>
+
+  <main class="container">
+    
+    <!-- SECCIÓN 1: FORMULARIO DE CREACIÓN (4 tipos de datos distintos) -->
+    <section class="card">
+      <h2>Crear Nuevo Personaje</h2>
+
+      <!-- Aviso de seguridad visible en pantalla para XSS / SQLi -->
+      <div id="alerta-seguridad" class="alerta-seguridad oculto"></div>
+
+      <form id="form-personaje" novalidate>
+        <div class="form-group">
+          <label for="nombre">Nombre del Personaje (Texto):</label>
+          <input type="text" id="nombre" placeholder="Ej: Aragorn, Gandalf..." required>
+          <span class="error-msg" id="error-nombre"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="clase">Clase D&D (Categoría):</label>
+          <select id="clase" required>
+            <option value="">-- Selecciona una clase --</option>
+            <option value="Guerrero">Guerrero (Vida: 120 | Def: 16 | Atq: 15)</option>
+            <option value="Mago">Mago (Vida: 75 | Def: 11 | Atq: 24)</option>
+            <option value="Picaro">Pícaro (Vida: 90 | Def: 14 | Atq: 18)</option>
+          </select>
+          <span class="error-msg" id="error-clase"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nivel">Nivel (1 - 20):</label>
+            <input type="number" id="nivel" min="1" max="20" value="1" required>
+            <span class="error-msg" id="error-nivel"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha de Ingreso:</label>
+            <input type="date" id="fecha" required>
+            <span class="error-msg" id="error-fecha"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar Personaje</button>
+      </form>
+    </section>
+
+    <!-- SECCIÓN 2: GRÁFICA REACTIVA (Chart.js) -->
+    <section class="card">
+      <h2>Distribución por Clases</h2>
+      <div class="chart-container">
+        <canvas id="grafica-clases"></canvas>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: BUSCADOR Y LISTADO DINÁMICO EN CALIENTE -->
+    <section class="card full-width">
+      <div class="list-header">
+        <h2>Personajes Registrados (<span id="contador-resultados">0</span>)</h2>
+        <input type="text" id="buscador" placeholder="🔍 Filtrar por nombre o clase...">
+      </div>
+
+      <!-- Contenedor vacío inicialmente (Requisito C del PDF) -->
+      <div id="lista-personajes" class="grid-personajes"></div>
+    </section>
+
+    <!-- SECCIÓN 4: ARENA DE COMBATE (Opcional / Extra si da tiempo) -->
+    <section class="card full-width">
+      <h2>🔥 Arena de Combate 1v1</h2>
+      <div class="arena-controles">
+        <select id="select-p1">
+          <option value="">-- Luchador 1 --</option>
+        </select>
+        <span>VS</span>
+        <select id="select-p2">
+          <option value="">-- Luchador 2 --</option>
+        </select>
+        <button type="button" id="btn-atacar" class="btn btn-danger">Ataque Básico</button>
+        <button type="button" id="btn-especial" class="btn btn-warning">Especial</button>
+        <button type="button" id="btn-definitiva" class="btn btn-dark">Definitiva</button>
+      </div>
+      <!-- Log del combate donde insertarás párrafos con createElement y textContent -->
+      <div id="log-combate" class="log-combate"></div>
+    </section>
+
+  </main>
+
+  <!-- Ajusta la ruta según compile tu tsconfig.json (ej: ./dist/main.js o ./src/main.ts con Vite) -->
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
