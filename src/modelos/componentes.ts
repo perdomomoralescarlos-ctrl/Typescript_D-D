@@ -1,9 +1,10 @@
 //generos de los componentes
-export type GeneroComponente= "CPU" | "Tarjeta grafica" | "RAM" | "Memoria" | "Cascara";
+export type GeneroComponente= "CPU" | "Grafica" | "RAM" | "Memoria" | "Cascara";
 
 export class Componente {
 
     //no se modifica
+    public readonly id: string;
     public readonly genero: GeneroComponente;
     public readonly fecha: string;
 
@@ -15,6 +16,7 @@ export class Componente {
     //constructor
     constructor(nombre:string, genero: GeneroComponente, precio: number, fecha: string) {
         
+        this.id = crypto.randomUUID();
         this.genero = genero;
         this.fecha = fecha;
 

@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PC Wishlist | Panel de Componentes</title>
   <link rel="stylesheet" href="style.css">
-  <!-- CDN de Chart.js (opcional si lo instalas por npm con @types/chart.js) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -51,18 +49,16 @@
             <small class="error-msg" id="error-nombre"></small>
           </div>
 
-          <!-- Campo 2: Categoría seleccionable -->
+          <!-- Campo 2: Categoría seleccionable (Exactas a tu Gestor y ChartManager) -->
           <div class="form-group">
             <label for="categoria">Categoría *</label>
             <select id="categoria" name="categoria">
               <option value="">-- Selecciona categoría --</option>
-              <option value="GPU">Tarjeta Gráfica (GPU)</option>
-              <option value="CPU">Procesador (CPU)</option>
-              <option value="Placa Base">Placa Base</option>
-              <option value="RAM">Memoria RAM</option>
-              <option value="Almacenamiento">Almacenamiento (SSD/NVMe)</option>
-              <option value="Fuente/Caja">Fuente / Caja / Refrigeración</option>
-              <option value="Periféricos">Periféricos</option>
+              <option value="CPU">CPU (Procesador)</option>
+              <option value="Grafica">Gráfica (GPU)</option>
+              <option value="RAM">RAM (Memoria)</option>
+              <option value="Memoria">Memoria (SSD / Almacenamiento)</option>
+              <option value="Cascara">Cáscara (Caja / Torre)</option>
             </select>
             <small class="error-msg" id="error-categoria"></small>
           </div>
@@ -107,27 +103,11 @@
 
         <!-- Buscador / Filtro en tiempo real -->
         <div class="filter-bar">
-          <input type="search" id="search-input" placeholder=" Filtrar por nombre o categoría en tiempo real..." autocomplete="off">
+          <input type="search" id="search-input" placeholder="Filtrar por nombre o categoría en tiempo real..." autocomplete="off">
         </div>
 
-        <!-- Tabla dinámica (tbody vacío inicialmente según requisito 3.C) -->
-        <div class="table-responsive">
-          <table id="wishlist-table">
-            <thead>
-              <tr>
-                <th>Componente</th>
-                <th>Categoría</th>
-                <th>Precio</th>
-                <th>Día añadido</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="wishlist-body">
-              <!-- Los nodos <tr> se crearán dinámicamente desde UIManager.ts -->
-            </tbody>
-          </table>
-        </div>
+        <!-- Contenedor vacío inicialmente (Requisito 3.C del PDF) para tus tarjetas -->
+        <div id="lista-componentes" class="grid-componentes"></div>
 
         <!-- Mensaje opcional cuando no hay registros -->
         <p id="empty-state" class="empty-message">Tu wishlist está vacía. Añade tu primer componente desde el formulario.</p>
