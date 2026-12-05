@@ -32,7 +32,7 @@ export class UIManager {
 
     // Asigna el evento 'click' individual solo a este boton.
     btnEstado.addEventListener("click", () => {
-      // Ejecuta la funcion que actualiza el objeto en GestorComponentes y la gráfica.
+      // Ejecuta la funcion que actualiza el objeto en GestorComponentes y la grafica.
       alCambiarEstado(componente.id);
       // Cambia el texto del boton segun el nuevo estado del objeto.
       btnEstado.textContent = componente.completo ? "Comprado" : "Pendiente";
@@ -42,7 +42,7 @@ export class UIManager {
     const btnBorrar = document.createElement("button");
     btnBorrar.textContent = "Eliminar";
     btnBorrar.addEventListener("click", () => {
-      // Ejecuta la funcion que borra el objeto del array en GestorComponetes y actualiza la gráfica.
+      // Ejecuta la funcion que borra el objeto del array en GestorComponetes y actualiza la grafica.
       alEliminar(componente.id);
       // Elimina este <div> del HTML directamente sin re-renderizar toda la lista.
       tarjeta.remove();

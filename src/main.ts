@@ -13,9 +13,9 @@ const grafica = new ChartManager("categorias-chart");
 const formulario = document.getElementById("component-form") as HTMLFormElement;
 const buscador = document.getElementById("search-input") as HTMLInputElement;
 
-// Escuchamos el evento 'submit' cuando el usuario pulsa el botón de registrar.
+// Escuchamos el evento 'submit' cuando el usuario pulsa el boton de registrar.
 formulario.addEventListener("submit", (e: Event) => {
-  // Evita que el navegador recargue la página al enviar el formulario (es una SPA).
+  // Evita que el navegador recargue la pagina al enviar el formulario (es una SPA).
   e.preventDefault();
   // Limpia los mensajes de error de intentos anteriores.
   ui.limpiarErrores();
@@ -26,20 +26,20 @@ formulario.addEventListener("submit", (e: Event) => {
   const precio = parseFloat((document.getElementById("precio") as HTMLInputElement).value);
   const fecha = (document.getElementById("fecha") as HTMLInputElement).value;
 
-  //Comprobación de seguridad (XSS y SQLi) sobre el campo de texto.
+  //Comprobacion de seguridad (XSS y SQLi) sobre el campo de texto.
   if (Sanitizer.limpiarEntrada(nombre)) {
-    ui.mostrarAlertaSeguridad("¡Alerta de seguridad! Se ha bloqueado un intento de inyección XSS o SQLi.");
-    return; // Corta la ejecución aquí; no se crea ni se guarda nada.
+    ui.mostrarAlertaSeguridad("¡Alerta de seguridad! Se ha bloqueado un intento de inyeccion XSS o SQLi.");
+    return; // Corta la ejecucion aqui; no se crea ni se guarda nada.
   }
 
-  //Validación de campos obligatorios vacíos (select y fecha).
+  //Validacion de campos obligatorios vacios (select y fecha).
   let hayError = false;
   if (!genero) {
     ui.mostrarErrorCampo("error-categoria", "Debes seleccionar una categoria.");
     hayError = true;
   }
   if (!fecha) {
-    ui.mostrarErrorCampo("error-fecha", "Debes indicar una fecha válida.");
+    ui.mostrarErrorCampo("error-fecha", "Debes indicar una fecha valida.");
     hayError = true;
   }
   //Si falta alguno de esos campos, detiene el proceso para que el usuario lo corrija.
@@ -47,13 +47,13 @@ formulario.addEventListener("submit", (e: Event) => {
 
   //Intentamos crear el objeto dentro de un try/catch por si los setters lanzan un Error.
   try {
-    // Si 'nombre' es muy corto o 'precio' es negativo, 'new Componente' lanzará una excepción y saltará al 'catch'.
+    // Si 'nombre' es muy corto o 'precio' es negativo, 'new Componente' lanzara una excepcion y saltara al 'catch'.
     const nuevoComponente = new Componente(nombre, genero as GeneroComponente, precio, fecha);
 
-    // Si todo es válido, lo guardamos en el array del gestor.
+    // Si todo es valido, lo guardamos en el array del gestor.
     gestor.agregar(nuevoComponente);
 
-    // Creamos la tarjeta visual en el DOM y definimos qué pasará al pulsar sus botones.
+    // Creamos la tarjeta visual en el DOM y definimos que pasara al pulsar sus botones.
     ui.crearTarjeta(
       nuevoComponente,
       // Elimina la tarjeta cuando se pulsa "Eliminar" en esa misma tarjeta.
@@ -71,7 +71,7 @@ formulario.addEventListener("submit", (e: Event) => {
       }
     );
 
-    // Actualizamos la gráfica con el nuevo elemento añadido.
+    // Actualizamos la grafica con el nuevo elemento añadido.
     grafica.actualizar(gestor.contarPorGenero());
     // Vaciamos los campos del formulario para dejarlo listo para el siguiente registro.
     formulario.reset();
