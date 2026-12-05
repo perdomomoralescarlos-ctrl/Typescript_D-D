@@ -4,12 +4,14 @@ export type GeneroComponente= "CPU" | "Tarjeta grafica" | "RAM" | "Memoria" | "C
 export class Componente {
 
     //no se modifica
-    public readonly genero: GeneroComponente:
-    public readonly fecha: string
+    public readonly genero: GeneroComponente;
+    public readonly fecha: string;
+
     //si se modifica
     private _nombre: string;
     private _precio: numeber;
     private _completo: boolean;
+
     //constructor
     constructor(nombre:string, genero: GeneroComponente, precio: number, fecha: string) {
         
@@ -18,7 +20,7 @@ export class Componente {
 
         this._completo= false;
         this._nombre= "";
-        this._precio = 0,00;
+        this._precio = 0;
 
         this.nombre = nombre;
         this.precio = precio;
@@ -27,6 +29,7 @@ export class Componente {
     public get nombre(): string {
         return this._nombre;
     }
+
     //setter nombre
     public set nombre (valvula: string){
         if (valvula.trim().length < 2){
@@ -47,12 +50,13 @@ export class Componente {
         }
         this._precio = precion;
     }
+
     //getter completo
     public get completo(): boolean {
         return this._completo;
     }
-
+    //Metodo para cambiar booleano a true
     public cambiarEstado(): void {
-        this._completo = !this.completo;
+        this._completo = !this._completo;
     }
 }

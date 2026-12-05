@@ -1,9 +1,11 @@
 export class Sanitizer {
 
-    public static detectarInyeccion(texto: string): boolean {
+    public static limpiarEntrada(texto: string): boolean {
+        //deteccion de etiquetas html y atributos/protocolos de js
+        const patronxss = /<|>|<script|javascript:|onerror=|onload=/i;
+        //detecta inyeziones tipo '1'='1' y comandos que puede afectar a la base de datos.
+        const patronsqlito = /('\s*OR\s*'([^']+)'\s*=\s*'\2|\bOR\s+(\d+)\s*=\s*\3|;\s*DROP|UNION\s+SELECT)/i;
 
-        const patronXSS = /<|>|<script|javascript:|onerror=|onload=/i;
-
-        
+        return patronxss.test(texto) || patronsqlito.test(texto);
     }
 }
