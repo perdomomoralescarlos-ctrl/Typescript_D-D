@@ -10,7 +10,7 @@ export class Componente {
 
     //si se modifica
     private _nombre: string;
-    private _precio: numeber;
+    private _precio: number;
     private _completo: boolean;
 
     //constructor
